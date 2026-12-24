@@ -33,3 +33,11 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# tests
+/test-results/
+/playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+.env
+/.next-e2e/

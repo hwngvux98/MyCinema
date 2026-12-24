@@ -1,6 +1,6 @@
 # MyCinema "Đêm chiếu": thiết kế bản dựng lại
 
-Trạng thái: chờ duyệt. Giao diện mẫu: `mock/index.html` (đã được duyệt).
+Trạng thái: đã duyệt 24/12/2026. Giao diện mẫu: `mock/index.html` (đã được duyệt).
 
 ## Mục đích
 
@@ -61,7 +61,8 @@ Chọn dựng lại vì giao diện mới thay gần hết các trang cũ.
 
 - `lib/tmdb.ts` là nơi duy nhất gọi TMDB và trả về một kiểu `Film` chung cho phim lẻ và phim bộ. Component không dùng dữ liệu thô.
 - Ngôn ngữ `vi-VN`. Thiếu mô tả tiếng Việt thì dùng bản tiếng Anh; thiếu cả hai thì ẩn đoạn mô tả.
-- Bộ nhớ đệm ở máy chủ: danh sách 1 giờ, chi tiết và thể loại 1 ngày, tìm kiếm 10 phút.
+- Bộ nhớ đệm ở máy chủ: danh sách 1 giờ, chi tiết 1 ngày, tìm kiếm 10 phút.
+- Tên thể loại đặt sẵn bằng tiếng Việt trong `lib/genres.ts`, vì ID thể loại của TMDB cố định.
 - ID chính là ID TMDB như hiện nay. Chi tiết lấy thêm `imdb_id` (qua `external_ids`), có thể không có.
 - Ảnh lấy đúng cỡ: poster `w342`, ảnh tập `w300`, nền `w1280`. Không dùng `original`. Phim thiếu ảnh hiện ô màu kèm tên phim.
 - **Màu trang:** máy chủ tải poster cỡ `w92`, dùng `sharp` lấy màu nổi trội, giới hạn độ sáng để chữ trắng đạt tương phản 4.5:1, rồi lưu đệm. Lỗi thì dùng màu mặc định `#7a2f3d`.

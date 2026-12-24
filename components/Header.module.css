@@ -1,0 +1,14 @@
+.header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px var(--pad); }
+.logo { flex: 1; font-size: 22px; font-weight: 700; letter-spacing: -.03em; line-height: 44px; }
+.end { flex: 1; display: flex; justify-content: end; }
+.nav { display: flex; border-radius: 99px; padding: 5px; }
+.nav a { padding: 0 20px; line-height: 44px; border-radius: 99px; font-weight: 500; white-space: nowrap; }
+.nav a:hover { background: #fff2; }
+.nav a[aria-current] { background: #fff; color: #111; }
+.footer { padding: 28px var(--pad) 36px; color: #fffb; font-size: 14px; }
+.footer p { max-width: 100ch; }
+@media (max-width: 820px) {
+  .nav { position: fixed; inset: auto 14px 14px; z-index: 20; }
+  .nav a { flex: 1; padding: 0 4px; text-align: center; font-size: 15px; }
+  .footer { padding-bottom: 104px; }
+}
