@@ -21,5 +21,7 @@ const by=Object.fromEntries(F.map(f=>[f.id,f]));
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const dur=m=>m<60?m+' phút':Math.floor(m/60)+' giờ '+(m%60?m%60+' phút':'');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* nút chưa có trang đích thì nói rõ */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-todo]');if(!b)return;e.preventDefault();let t=$('#todo');if(!t){t=document.createElement('div');t.id='todo';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99;background:#fff;color:#111;padding:14px 22px;font-size:16px;box-shadow:0 6px 30px #0006;width:max-content;max-width:90vw';document.body.append(t)}t.textContent='Phần này sẽ làm sau khi bạn chọn hướng.';t.hidden=false;clearTimeout(t.k);t.k=setTimeout(()=>t.hidden=true,2000)});
+/* phim bộ: tên tập theo mùa */
+const EP={t98:[['Tín hiệu đầu tiên','Ống ngắm','Vùng cấm bay','Mưa kim loại','Người trên đảo','Hạ cánh'],['Bóng của đảo','Gió ngược','Trọng lực','Chìa khóa','Thả neo']],t290:[['Con mắt thứ ba','Món nợ cũ','Bàn tiệc','Người đưa tin','Kẻ đứng sau lưng']],b3:[['Buổi sáng đầu tiên','Cuộc thi hót','Hàng xóm mới','Ngày mất giọng','Cây sồi già','Bản hòa ca']],s326:[['Quả trứng','Đôi cánh','Mái nhà','Mùa gió','Chuyến bay cuối'],['Trở về','Dấu vết','Bầy đàn','Lời hứa']]};
+F.forEach(f=>{f.ep=EP[f.id]});
+const len=f=>f.ep?(f.ep.length>1?f.ep.length+' mùa':f.ep[0].length+' tập'):dur(f.m).trim();
