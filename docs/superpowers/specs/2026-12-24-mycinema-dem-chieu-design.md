@@ -69,12 +69,12 @@ Chọn dựng lại vì giao diện mới thay gần hết các trang cũ.
 
 ## Trình phát
 
-- `lib/source.ts` có một hàm duy nhất, mặc định trả về rỗng:
+- `lib/source.ts` có một hàm duy nhất, đọc mẫu địa chỉ từ biến `VIDEO_SOURCE_URL` (cách điền ở README). Biến để trống thì trả về rỗng:
 
 ```ts
 type Source = { src: string; subtitles?: { src: string; label: string; lang: string }[] }
 type Target = { tmdbId: number; imdbId?: string; kind: 'movie' | 'tv'; season?: number; episode?: number }
-export async function getSource(target: Target): Promise<Source | null> { return null }
+export async function getSource(target: Target): Promise<Source | null>
 ```
 
 - `src` là file video đưa vào thẻ `<video>`. Khi rỗng, trang xem vẫn hiện đủ khung với ảnh nền và dòng "Phim này chưa có nguồn phát", kèm nút về trang chi tiết; các nút điều khiển bị khóa.

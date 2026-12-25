@@ -16,7 +16,23 @@ npm run dev
 
 ## Gắn nguồn phát
 
-Repo không kèm nguồn phim. Trang xem hỏi hàm `getSource` trong `lib/source.ts`, mặc định trả về `null` nên hiện "Phim này chưa có nguồn phát". Hàm nhận ID TMDB, mã IMDb (nếu có), mùa và tập; trả về link file video và phụ đề `.vtt`.
+Repo không kèm nguồn phim. Điền biến `VIDEO_SOURCE_URL` trong `.env.local` rồi chạy lại web. Để trống thì trang xem hiện "Phim này chưa có nguồn phát".
+
+```
+VIDEO_SOURCE_URL=https://may-cua-toi/{kind}/{tmdb}[/{season}/{episode}].mp4
+```
+
+| Chỗ điền | Giá trị |
+|---|---|
+| `{kind}` | `movie` hoặc `tv` |
+| `{tmdb}` | ID TMDB, ví dụ `603` |
+| `{imdb}` | mã IMDb, ví dụ `tt0133093` (phim không có mã thì coi như chưa có nguồn) |
+| `{season}`, `{episode}` | số mùa, số tập |
+| `[ ... ]` | phần chỉ dùng cho phim bộ |
+
+Với mẫu trên, phim lẻ 603 phát từ `/movie/603.mp4`, còn mùa 2 tập 5 của phim bộ 1396 phát từ `/tv/1396/2/5.mp4`. Để file trong thư mục `public/phim` của repo thì dùng `/phim/{tmdb}.mp4`.
+
+Địa chỉ phải trỏ thẳng tới file video trình duyệt đọc được (như `.mp4`, `.webm`), không phải trang nhúng. Địa chỉ này hiện trong trình duyệt nên đừng để mật khẩu trong đó. Muốn kèm phụ đề `.vtt` hoặc xử lý phức tạp hơn thì sửa `lib/source.ts`.
 
 ## Cấu trúc
 
