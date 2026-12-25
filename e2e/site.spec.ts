@@ -60,7 +60,11 @@ test('danh sách: lọc, sắp xếp, xem thêm, quay lại', async ({ page }) =
 
 test('tìm phim: lấy từ khóa cuối, bỏ qua khoảng trắng, báo khi trống', async ({ page }) => {
   await page.goto('/')
-  await page.keyboard.press('/')
+  // phím tắt chỉ có tác dụng khi trang đã chạy xong JavaScript
+  await expect(async () => {
+    await page.keyboard.press('/')
+    await expect(page).toHaveURL('/search', { timeout: 1500 })
+  }).toPass()
   const box = page.getByRole('searchbox')
   await expect(box).toBeFocused()
   await box.fill('   ')
