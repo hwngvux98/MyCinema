@@ -56,4 +56,4 @@
 **Files:** `app/search/page.tsx`, `app/mine/page.tsx`, `e2e/tmdb.mjs` (fake TMDB), `e2e/source.ts`, `e2e/site.spec.ts`, `playwright.config.ts`, `README.md`.
 - [x] Browser tests at 1360px and 390px for every flow in the spec, old links, a TMDB failure and no horizontal overflow
 - [x] Typecheck, lint, unit, build, browser tests all pass; view screenshots; commit
-- [ ] One pass against live TMDB once a key is available
+- [x] One pass against live TMDB once a key is available
