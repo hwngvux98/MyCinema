@@ -1,0 +1,16 @@
+.hero { min-height: 100svh; }
+.hero :global(.backdrop) img { opacity: 0; transition: opacity .9s; }
+.hero :global(.backdrop) .on { opacity: 1; }
+.strip { display: flex; gap: 16px; align-items: end; padding: 12px var(--pad) 44px; overflow-x: auto; scrollbar-width: none; }
+.strip button { flex: none; width: 132px; height: 190px; padding: 0; border-radius: 18px; overflow: hidden; background: #0005; position: relative; transition: width .55s cubic-bezier(.2, .8, .2, 1), height .55s cubic-bezier(.2, .8, .2, 1); }
+.strip img { position: absolute; inset: 0; filter: brightness(.72); transition: filter .4s, opacity .4s; }
+.strip button:hover img { filter: none; }
+.strip .wide { opacity: 0; }
+.strip [aria-pressed='true'] { width: 330px; height: 216px; box-shadow: 0 0 0 3px #fff, 0 24px 60px #0009; }
+.strip [aria-pressed='true'] img { filter: none; }
+.strip [aria-pressed='true'] .wide { opacity: 1; }
+@media (max-width: 820px) {
+  .strip { padding-bottom: 96px; }
+  .strip button { width: 96px; height: 140px; }
+  .strip [aria-pressed='true'] { width: 220px; height: 150px; }
+}

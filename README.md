@@ -1,89 +1,56 @@
+# MyCinema
 
-# <img src = "https://media4.giphy.com/media/AuZXGzk5qKRpG54Ewl/giphy.gif?cid=ecf05e47jgpe7u14fp4yhajmqlmiy1jlf4xw5npgof5lr2qo&rid=giphy.gif&ct=s" width="45"> Watcho
-[![Netlify Status](https://api.netlify.com/api/v1/badges/f3dd54aa-fd47-4ed5-bdaa-e6248062c6ad/deploy-status)](https://app.netlify.com/sites/watcho-app/deploys)
+Web xem phim dùng cá nhân: tìm phim, lưu phim, xem tiếp chỗ đang dừng, chấm điểm phim đã xem. Thông tin phim lấy từ [TMDB](https://www.themoviedb.org).
 
->Welcome to the 🎬 ``` Watcho ``` app! Watcho allows user to browse and search for their favorite movies or being based on any particular genre like horror, action, mystry, crime, family, fantasy, romance, music, and much More. Explore our app and you would fall in love 😍 for sure.
+## Chạy web
 
-Author : [Sayan Maity](sayancr777@gmail.com)
+Cần Node.js 22 trở lên và một khóa TMDB miễn phí (themoviedb.org, mục Settings, API).
 
-<p align="center">
-  <img src="https://github.com/Sayan-Maity/Watcho/blob/main/assets/banner.png" alt="banner">
-</p>
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-## 🛠️ Built with :
-<img src="https://img.shields.io/badge/react%20-%23333.svg?&style=for-the-badge&logo=react&logoColor=%2361DAFB"/>  <img src="https://img.shields.io/badge/next.js%20-%23323330.svg?&style=for-the-badge&logo=next.js&logoColor=white"/>  <img src="https://img.shields.io/badge/tailwindcss%20-%2306B6D4.svg?&style=for-the-badge&logo=tailwindcss&logoColor=white"/> <img src="https://img.shields.io/badge/themoviedatabase%20-%2301B4E4.svg?&style=for-the-badge&logo=themoviedatabase&logoColor=white"/> <img src="https://img.shields.io/badge/netlify%20-%2300C7B7.svg?&style=for-the-badge&logo=netlify&logoColor=white"/> <img src="https://img.shields.io/badge/vercel%20-%23333.svg?&style=for-the-badge&logo=vercel&logoColor=white"/> <img src="https://img.shields.io/badge/cloudflare%20-%23F38020.svg?&style=for-the-badge&logo=cloudflare&logoColor=white"/> 
-- **Frontend**: ReactJS, NextJS, TailwindCSS
-- **API**: TMDB API
-- **Version Control**: Git
-- **Hosting**: Netlify, Github Pages, Vercel, CloudFlare
+Điền `TMDB_API_KEY` trong `.env.local`, rồi mở http://localhost:3000.
 
-## ✨ Features :
-- Browse movies by genre
-- Search for specific movies
-- View movie details, including plot summary, cast, and ratings
+## Gắn nguồn phát
 
-## 📸 Screenshots
-<table>
-    <tr>
-        <td colspan="2">
-            <img src="https://github.com/Sayan-Maity/Watcho/blob/main/assets/preview.jpg"></img>
-            <br />
-            <h3 align="center">Home Page</h3>
-        </td>
-    </tr>
-    <tr>
-        <td width="50%">
-            <img src="https://github.com/Sayan-Maity/Watcho/blob/main/assets/preview7.jpg"></img>
-            <br />
-            <p align="center">Trending & Popular Section</p>
-        </td>
-        <td width="50%">
-            <img src="https://github.com/Sayan-Maity/Watcho/blob/main/assets/preview6.jpg"></img>
-            <br />
-            <p align="center">Now Playing and Upcoming Section</p>
-        </td>
-    </tr>
-    <tr>
-        <td width="50%">
-            <img src="https://github.com/Sayan-Maity/Watcho/blob/main/assets/preview2.jpg"></img>
-            <br />
-            <p align="center">Movies Genre</p>
-        </td>
-        <td width="50%">
-            <img src="https://github.com/Sayan-Maity/Watcho/blob/main/assets/preview3.jpg"></img>
-            <br />
-            <p align="center">TV Series Genre</p>
-        </td>
-    </tr>
-    <tr>
-        <td width="50%">
-            <img src="https://github.com/Sayan-Maity/Watcho/blob/main/assets/preview4.jpg"></img>
-            <br />
-            <p align="center">Search Results</p></td>
-        <td width="50%">
-            <img src="https://github.com/Sayan-Maity/Watcho/blob/main/assets/preview8.jpg"></img>
-            <br />
-            <p align="center">Music Search Genre</p></td>
-    </tr>
-    <tr>
-        <td colspan="2">
-            <img src="https://github.com/Sayan-Maity/Watcho/blob/main/assets/preview5.jpeg"></img>
-            <br />
-            <h3 align="center">Movie Detail</h3>
-        </td>
-    </tr>
-</table>
+Repo không kèm nguồn phim. Điền biến `VIDEO_SOURCE_URL` trong `.env.local` rồi chạy lại web. Để trống thì trang xem hiện "Phim này chưa có nguồn phát".
 
+```
+VIDEO_SOURCE_URL=https://may-cua-toi/{kind}/{tmdb}[/{season}/{episode}].mp4
+```
 
-## ⏳ Future Improvements :
+| Chỗ điền | Giá trị |
+|---|---|
+| `{kind}` | `movie` hoặc `tv` |
+| `{tmdb}` | ID TMDB, ví dụ `603` |
+| `{imdb}` | mã IMDb, ví dụ `tt0133093` (phim không có mã thì coi như chưa có nguồn) |
+| `{season}`, `{episode}` | số mùa, số tập |
+| `[ ... ]` | phần chỉ dùng cho phim bộ |
 
-- [ ] Add a bookmark page to store the user's favorite movies and tv shows
-- [ ] Add the video playing feature when the user hover over the card and play the video
-- [ ] Add authentication so that the user can sign up and log in to save their favorite movies and tv shows permanently
+Với mẫu trên, phim lẻ 603 phát từ `/movie/603.mp4`, còn mùa 2 tập 5 của phim bộ 1396 phát từ `/tv/1396/2/5.mp4`. Để file trong thư mục `public/phim` của repo thì dùng `/phim/{tmdb}.mp4`.
 
+Địa chỉ phải trỏ thẳng tới file video trình duyệt đọc được (như `.mp4`, `.webm`), không phải trang nhúng. Địa chỉ này hiện trong trình duyệt nên đừng để mật khẩu trong đó. Muốn kèm phụ đề `.vtt` hoặc xử lý phức tạp hơn thì sửa `lib/source.ts`.
 
-## 📝 Endnote
-So if you have liked this project then do consider giving it a star which will encourage me to build more of this kind of projects in future and also if you want youcan follow me on [Github](https://github.com/Sayan-Maity/) 😊
-Keep Coding !
+## Cấu trúc
 
-<p align="right">~ Sayan Maity</p>
+- `app/`: các trang
+- `components/`: giao diện, mỗi phần có CSS riêng; phần dùng chung ở `app/globals.css`
+- `lib/tmdb.ts`: nơi duy nhất gọi TMDB
+- `lib/library.ts`: phim đã lưu, đang xem, đã xem (nằm trong trình duyệt)
+- `mock/`: bản mẫu giao diện, kèm hình dùng cho test
+- `docs/`: bản thiết kế và kế hoạch
+
+## Kiểm tra
+
+```bash
+npm run lint && npm run typecheck && npm test && npm run e2e
+```
+
+`npm run e2e` dùng TMDB giả nên không cần khóa. Lần đầu chạy trên máy mới cần `npx playwright install chromium`.
+
+## Nguồn
+
+Dựng lại từ template [Watcho](https://github.com/Sayan-Maity/Watcho). Hình và đoạn trích trong `mock/`: Sintel, Tears of Steel, Big Buck Bunny © Blender Foundation, CC BY 3.0.
